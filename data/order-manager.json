@@ -11,5 +11,28 @@
   "units": 0,
   "drawdown": 0,
   "halted": false,
-  "valuations": []
+  "valuations": [],
+  "sleeves": [
+    {
+      "id": 0,
+      "weight": 33,
+      "paid": 0,
+      "cash": 0,
+      "positions": {}
+    },
+    {
+      "id": 1,
+      "weight": 33,
+      "paid": 0,
+      "cash": 0,
+      "positions": {}
+    },
+    {
+      "id": 2,
+      "weight": 34,
+      "paid": 0,
+      "cash": 0,
+      "positions": {}
+    }
+  ]
 }
