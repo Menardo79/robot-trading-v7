@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "mode": "SIMULATION",
+  "portfolio": "D",
+  "paid": 0,
+  "cash": 0,
+  "positions": {},
+  "orders": [],
+  "cursor": 0,
+  "peak": 1,
+  "units": 0,
+  "drawdown": 0,
+  "halted": false,
+  "valuations": []
+}
