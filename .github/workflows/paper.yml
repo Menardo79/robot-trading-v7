@@ -25,11 +25,15 @@ jobs:
       - run: node revolut-paper.mjs
       - run: node order-manager.mjs
       - run: node execution-audit.mjs
+      - name: Publish coherent source snapshot
+        run: node source-snapshot.mjs
       - name: Enregistrer les données validées
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          git add data/report.json data/candles data/revolut-paper.json data/order-manager.json data/execution-audit.json data/source-snapshot.json
           if ! git diff --cached --quiet; then
             git commit -m "Paper V7 $(date -u +%FT%TZ)"
             git push
