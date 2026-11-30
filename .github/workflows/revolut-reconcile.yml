@@ -1,0 +1,21 @@
+name: Revolut X - Reconciliation privee
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '39 * * * *'
+permissions:
+  contents: read
+jobs:
+  reconciliation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node revolut-reconcile.mjs --test
+      - name: Controle lecture seule sans sortie personnelle
+        env:
+          REVOLUT_API_KEY: ${{ secrets.REVOLUT_API_KEY }}
+          REVOLUT_PRIVATE_KEY: ${{ secrets.REVOLUT_PRIVATE_KEY }}
+        run: node revolut-reconcile.mjs
