@@ -11,7 +11,7 @@ concurrency:
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +19,12 @@ jobs:
           node-version: '22'
       - name: Exécuter le moteur original
         run: bash launch.sh
+      - run: node revolut-paper.mjs --test
+      - run: node order-manager.mjs --test
+      - run: node execution-audit.mjs --test
+      - run: node revolut-paper.mjs
+      - run: node order-manager.mjs
+      - run: node execution-audit.mjs
       - name: Enregistrer les données validées
         run: |
           git config user.name 'github-actions[bot]'
