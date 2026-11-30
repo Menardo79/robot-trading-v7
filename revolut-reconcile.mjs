@@ -8,7 +8,7 @@ function inspect(b,orders){
  for(const x of b){check(typeof x.currency==='string'&&!seen.has(x.currency));seen.add(x.currency);
  check([x.available,x.reserved,x.total].every(decimal));check(x.staked===undefined||decimal(x.staked));
  const a=Number(x.available),r=Number(x.reserved),t=Number(x.total),s=Number(x.staked??0);
- check(Math.abs(a+r+s-t)<=Math.max(1e-8,t*1e-10)||Math.abs(a+r-t)<=Math.max(1e-8,t*1e-10));}
+ check(Math.abs(a+r+s-t)<=Math.max(1e-8,t*1e-10));}
  const ids=new Set();
  for(const o of orders){check(typeof o.id==='string'&&!ids.has(o.id));ids.add(o.id);check(typeof o.symbol==='string'&&['buy','sell'].includes(o.side));check([o.quantity,o.filled_quantity,o.leaves_quantity].every(decimal));const q=Number(o.quantity),f=Number(o.filled_quantity),l=Number(o.leaves_quantity);check(Math.abs(q-f-l)<=Math.max(1e-8,q*1e-10));}
  // No real orders are expected from this robot. Existing external orders cannot be attributed to it.
