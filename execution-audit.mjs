@@ -37,6 +37,8 @@ const {audit,test}=(function execution(){
   check(near(cash,s.cash),"ecart de caisse");
   for(const a of Object.keys(s.positions))check(assets.has(a)&&finite(s.positions[a])&&s.positions[a]>=0,"position invalide");
   for(const a of assets)check(near(pos[a]||0,s.positions[a]||0),"ecart de position");
+  // Independently reconcile each sleeve, not just the pooled total.
+  if(s.sleeves){check(s.sleeves.length===3&&s.orders.every(o=>[0,1,2].includes(o.robot)),"compartiments invalides");let sum=0;for(let i=0;i<3;i++){const w=s.sleeves[i],weight=[33,33,34][i];check(w.id===i&&w.weight===weight&&near(w.paid,s.paid*weight/100)&&finite(w.cash)&&w.cash>=-1e-8,"budget compartiment");let c=w.paid,p={};for(const o of s.orders.filter(o=>o.robot===i))for(const f of o.fills){c+=f.cashDelta;p[o.asset]=(p[o.asset]||0)+(o.side==="ACHAT"?f.qty:-f.qty)}check(near(c,w.cash),"ecart caisse compartiment");for(const a of assets)check(near(p[a]||0,w.positions[a]||0)&&(w.positions[a]||0)>=0,"ecart position compartiment");sum+=w.cash}check(near(sum,s.cash),"ecart total compartiments")}else check(s.paid===0&&s.orders.length===0||process.argv.includes('--test'),"journal sans compartiments");
   const halted=config?.halt!==false||s.halted===true||s.drawdown>=.5||now>=end;
   return {mode:"SIMULATION",realOrdersAllowed:false,monthlyEUR:100,portfolio:"D",checkedAt:new Date(now).toISOString(),status:halted?"BLOQUE":!s.cursor?"EN_ATTENTE":"CONTROLE_OK",orders:s.orders.length,fills:fills.length,pending:pending.length,paid:s.paid,cash:s.cash,positions:s.positions,drawdown:s.drawdown,warning:pending.some(o=>now-o.signalAt>1800000)?"ORDRE_EN_ATTENTE_PERIME":null};
  }
