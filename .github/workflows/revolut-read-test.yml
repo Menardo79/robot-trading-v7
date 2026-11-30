@@ -1,0 +1,41 @@
+name: Revolut X - Test lecture seule
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Tester authentification sans publier les soldes
+        env:
+          REVOLUT_API_KEY: ${{ secrets.REVOLUT_API_KEY }}
+          REVOLUT_PRIVATE_KEY: ${{ secrets.REVOLUT_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import {createPrivateKey, sign} from 'node:crypto';
+          try {
+            const api = process.env.REVOLUT_API_KEY?.trim();
+            const pem = process.env.REVOLUT_PRIVATE_KEY;
+            if (!api || !pem) throw new Error('Secrets manquants');
+            const key = createPrivateKey(pem);
+            if (key.asymmetricKeyType !== 'ed25519') throw new Error('Type de cle incorrect');
+            const timestamp = String(Date.now());
+            const path = '/api/1.0/balances';
+            const signature = sign(null, Buffer.from(timestamp + 'GET' + path), key).toString('base64');
+            const response = await fetch('https://revx.revolut.com' + path, {
+              method: 'GET', redirect: 'error',
+              headers: {'X-Revx-API-Key':api,'X-Revx-Timestamp':timestamp,'X-Revx-Signature':signature},
+              signal: AbortSignal.timeout(20000)
+            });
+            console.log('Revolut X HTTP ' + response.status);
+            if (!response.ok) process.exitCode = 1;
+            else console.log('Authentification lecture seule reussie. Aucun solde affiche.');
+            await response.body?.cancel();
+          } catch {
+            console.error('Echec de preparation ou de connexion. Verifier secrets, format PEM et reseau.');
+            process.exitCode = 1;
+          }
+          JS
