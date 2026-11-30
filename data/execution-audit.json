@@ -1,0 +1,16 @@
+{
+  "mode": "SIMULATION",
+  "realOrdersAllowed": false,
+  "monthlyEUR": 100,
+  "portfolio": "D",
+  "checkedAt": "2026-11-30T16:14:38.552Z",
+  "status": "EN_ATTENTE",
+  "orders": 0,
+  "fills": 0,
+  "pending": 0,
+  "paid": 0,
+  "cash": 0,
+  "positions": {},
+  "drawdown": 0,
+  "warning": null
+}
