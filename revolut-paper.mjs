@@ -30,7 +30,9 @@ function simulate(j,m,w){
  if(!['ACHAT','VENTE'].includes(j.side)||!pos(j.qty)||!pos(j.price))return {status:'rejet',reason:'Signal invalide'};
  const buy=j.side==='ACHAT',price=buy?m.ask:m.bid;
  const maxBuy=Math.min(w.cash,j.qty*j.price*(1+fee));
- const qty=roundDown(Math.min(j.qty,m.maxQty,buy?Math.max(0,maxBuy)/(price*(1+fee)):w.pos[j.asset]||0),m.baseStep);
+ // Reserve both quote rounding and commission rounding within the order budget.
+ const cap=buy?Math.max(0,maxBuy-2*m.quoteStep)/(price*(1+fee)):w.pos[j.asset]||0;
+ const qty=roundDown(Math.min(j.qty,m.maxQty,cap),m.baseStep);
  const gross=qty*price, commission=roundUp(gross*fee,m.quoteStep);
  const cashDelta=buy?-roundUp(gross,m.quoteStep)-commission:roundDown(gross,m.quoteStep)-commission;
  if(!pos(qty)||qty<m.minQty||gross<m.minEUR||qty>m.maxQty||!Number.isFinite(cashDelta)||cashDelta>0&&buy||!buy&&cashDelta<0||buy&&(-cashDelta>w.cash+1e-8||-cashDelta>maxBuy+1e-8))return {status:'rejet',reason:'Minimum, arrondi ou capital insuffisant'};
