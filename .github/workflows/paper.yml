@@ -1,7 +1,7 @@
 name: Paper trading V7
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,16 +17,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Exécuter le moteur original
-        run: bash launch.sh
       - run: node revolut-paper.mjs --test
       - run: node order-manager.mjs --test
       - run: node execution-audit.mjs --test
+      - name: Exécuter le moteur original
+        run: bash launch.sh
       - run: node revolut-paper.mjs
       - run: node order-manager.mjs
       - run: node execution-audit.mjs
       - name: Publish coherent source snapshot
-        run: node source-snapshot.mjs
+        run: |
+          node source-snapshot.mjs
+          node --input-type=module -e 'import fs from "node:fs"; const s=JSON.parse(fs.readFileSync("data/source-snapshot.json","utf8")); const now=Date.now(); if(s.report.status!=="not_started" && (now-s.cursor>1800000 || s.cursor>now || !s.market.market.some(m=>m.status==="compatible" && Number.isFinite(m.quoteTime) && now-m.quoteTime>=-60000 && now-m.quoteTime<=120000))) throw Error("Snapshot too old for private simulation"); console.log("Validated snapshot cursor",new Date(s.cursor).toISOString());'
       - name: Enregistrer les données validées
         run: |
           git config user.name 'github-actions[bot]'
