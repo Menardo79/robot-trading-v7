@@ -2,37 +2,46 @@
   "version": 1,
   "mode": "SIMULATION",
   "portfolio": "D",
-  "paid": 0,
-  "cash": 0,
+  "paid": 100,
+  "cash": 100,
   "positions": {},
   "orders": [],
-  "cursor": 0,
+  "cursor": 1796085000000,
   "peak": 1,
-  "units": 0,
+  "units": 100,
   "drawdown": 0,
   "halted": false,
-  "valuations": [],
+  "valuations": [
+    {
+      "t": 1796085566566,
+      "value": 100,
+      "paid": 100,
+      "drawdown": 0
+    }
+  ],
   "sleeves": [
     {
       "id": 0,
       "weight": 33,
-      "paid": 0,
-      "cash": 0,
+      "paid": 33,
+      "cash": 33,
       "positions": {}
     },
     {
       "id": 1,
       "weight": 33,
-      "paid": 0,
-      "cash": 0,
+      "paid": 33,
+      "cash": 33,
       "positions": {}
     },
     {
       "id": 2,
       "weight": 34,
-      "paid": 0,
-      "cash": 0,
+      "paid": 34,
+      "cash": 34,
       "positions": {}
     }
-  ]
+  ],
+  "value": 100,
+  "updated": "2026-12-01T00:39:26.566Z"
 }
