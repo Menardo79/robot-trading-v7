@@ -6,7 +6,7 @@
   "cash": 100,
   "positions": {},
   "orders": [],
-  "cursor": 1796137200000,
+  "cursor": 1796138100000,
   "peak": 1,
   "units": 100,
   "drawdown": 0,
@@ -203,6 +203,12 @@
       "value": 100,
       "paid": 100,
       "drawdown": 0
+    },
+    {
+      "t": 1796138150500,
+      "value": 100,
+      "paid": 100,
+      "drawdown": 0
     }
   ],
   "sleeves": [
@@ -229,5 +235,5 @@
     }
   ],
   "value": 100,
-  "updated": "2026-12-01T15:00:53.498Z"
+  "updated": "2026-12-01T15:15:50.500Z"
 }
